@@ -1,0 +1,8 @@
+{
+  "name": "LectureLens",
+  "description": "AI-Powered Lecture Analysis Platform to transcribe and generate high-quality study materials like summaries, key topics, Q&A, and interactive flashcards from lecture audio and video files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
