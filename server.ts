@@ -9,7 +9,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 // Initialize GoogleGenAI with required aistudio-build User-Agent
 const ai = new GoogleGenAI({
@@ -386,7 +386,7 @@ app.post("/api/process-lecture", upload.single("audio"), async (req, res) => {
     // 2. Poll the file status until it is ACTIVE (required for audio/video processing)
     console.log("⏳ Waiting for Gemini Files API to finish processing...");
     const pollingStart = Date.now();
-    await pollFileUntilActive(requestAi, uploadedFile.name, metrics);
+    await pollFileUntilActive(requestAi, uploadedFile.name!, metrics);
     metrics.pollingDuration = Date.now() - pollingStart;
 
     // 3. Generate Complete Study Pack (Verbatim Transcript + Custom Study Guide)
@@ -407,7 +407,7 @@ app.post("/api/process-lecture", upload.single("audio"), async (req, res) => {
             contents: [
               {
                 fileData: {
-                  fileUri: uploadedFile.uri,
+                  fileUri: uploadedFile.uri!,
                   mimeType: uploadedFile.mimeType || mimeType,
                 }
               },
